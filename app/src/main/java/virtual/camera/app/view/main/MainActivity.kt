@@ -36,6 +36,8 @@ class MainActivity : LoadingActivity() {
 
     private var currentUser = 0
 
+    private var voiceController: VoiceController? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(viewBinding.root)
@@ -44,6 +46,18 @@ class MainActivity : LoadingActivity() {
         initFab()
         initToolbarSubTitle()
         DialogUtil.showDialog(this,true)
+        voiceController = VoiceController(
+            context = this,
+            apiKey = VoiceConfig.API_KEY,
+            voiceId = VoiceConfig.VOICE_ID
+        )
+        voiceController?.speak("Virtual camera ready")
+    }
+
+    override fun onDestroy() {
+        voiceController?.release()
+        voiceController = null
+        super.onDestroy()
     }
 
     private fun initToolbarSubTitle() {
