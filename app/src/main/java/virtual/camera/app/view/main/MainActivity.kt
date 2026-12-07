@@ -25,6 +25,7 @@ import virtual.camera.app.view.base.LoadingActivity
 import virtual.camera.app.view.list.ListActivity
 import virtual.camera.app.view.setting.SettingActivity
 import virtual.camera.app.voice.VoiceConfig
+import virtual.camera.app.voice.VoiceController
 
 
 class MainActivity : LoadingActivity() {
