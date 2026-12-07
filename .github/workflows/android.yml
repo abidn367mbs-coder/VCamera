@@ -15,12 +15,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Gradle 8.5 Wrapper
+      - name: Setup Gradle 7.2 Wrapper
         run: |
           sudo mkdir -p /opt/gradle
-          curl -sSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle.zip
+          curl -sSL https://services.gradle.org/distributions/gradle-7.2-bin.zip -o /tmp/gradle.zip
           sudo unzip -qo /tmp/gradle.zip -d /opt/gradle
-          /opt/gradle/gradle-8.5/bin/gradle wrapper --gradle-version 8.5 --distribution-type bin
+          /opt/gradle/gradle-7.2/bin/gradle wrapper --gradle-version 7.2 --distribution-type bin
           rm -f /tmp/gradle.zip
           chmod +x ./gradlew
       - name: Build Debug APK
