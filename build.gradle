@@ -15,6 +15,7 @@ buildscript {
 
 allprojects {
     repositories {
+        maven { url "https://artifactory.appodeal.com/appodeal-public" }
         jcenter()
         mavenCentral()
         google()
