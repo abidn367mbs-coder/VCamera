@@ -17,13 +17,14 @@ jobs:
           distribution: 'temurin'
       - name: Setup Gradle 8.5 Wrapper
         run: |
-          curl -sSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o gradle.zip
-          unzip -q gradle.zip
-          ./gradle-8.5/bin/gradle wrapper --gradle-version 8.5 --distribution-type bin
-          rm -rf gradle-8.5 gradle.zip
+          sudo mkdir -p /opt/gradle
+          curl -sSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle.zip
+          sudo unzip -qo /tmp/gradle.zip -d /opt/gradle
+          /opt/gradle/gradle-8.5/bin/gradle wrapper --gradle-version 8.5 --distribution-type bin
+          rm -f /tmp/gradle.zip
           chmod +x ./gradlew
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace --warning-mode all
+        run: ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
