@@ -15,9 +15,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Gradle Wrapper
+      - name: Setup Gradle 8.5 Wrapper
         run: |
-          gradle wrapper --gradle-version 8.5 --distribution-type bin
+          curl -sSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o gradle.zip
+          unzip -q gradle.zip
+          ./gradle-8.5/bin/gradle wrapper --gradle-version 8.5 --distribution-type bin
+          rm -rf gradle-8.5 gradle.zip
           chmod +x ./gradlew
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
