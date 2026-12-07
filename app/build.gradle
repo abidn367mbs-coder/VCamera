@@ -95,7 +95,7 @@ dependencies {
     implementation 'com.tbuonomo:dotsindicator:4.2'
     implementation 'com.afollestad.material-dialogs:core:3.3.0'
     implementation 'com.afollestad.material-dialogs:input:3.3.0'
-    implementation 'com.github.nukc:StateView:v3.0.6'
+    implementation 'com.github.nukc:StateView:2.2.0'
     implementation 'com.roger.catloadinglibrary:catloadinglibrary:1.0.9'
     implementation 'com.github.Ferfalk:SimpleSearchView:0.2.0'
     implementation 'com.github.Othershe:CornerLabelView:1.0.0'
